@@ -1,30 +1,30 @@
-# Shadow Trade Console
+# FusionDesk — Unified MT5 Shadow Trade V2 Dashboard
 
-UI ใหม่ที่แยกจากแดชบอร์ดเดิม `http://127.0.0.1:8787/` อ่านข้อมูล MT5 Shadow Trade ผ่าน API เดิมแบบ read-only และแสดงกราฟแท่งเทียน Binance Spot ด้วย `lightweight-charts` ตามแนวทางของโปรเจกต์ตัวอย่าง `E:\D\re-learn\bot_trade`.
+รวมแดชบอร์ด **MT5 Shadow Trade V2** (เดิม `http://127.0.0.1:8787/`) และ **FusionDesk Console** (เดิม `http://127.0.0.1:8790/`) เข้าเป็นโปรเจกต์เดียวกันภายใต้ UI แบบ Exchange Dark Mode และเสิร์ฟตรงจากพอร์ต `8787` ได้ทันที
 
-## เริ่มใช้งาน
+## ฟีเจอร์ที่รวมไว้ครบ 100%
+- **Market Chart**: Binance Spot (WebSocket + `/binance-api` proxy) และ MT5 `XAUUSDm` (`/mt5-bars`) ด้วย `lightweight-charts`
+- **System Health**: MT5 Terminal, Tick Collector, Shadow Session, Server Time, Attached Charts, Data Footprint
+- **Leaderboard & Bot Status**: ค้นหา/กรองกลยุทธ์, Open positions, PF, Max DD, Net PnL, Return %, MFE/MAE, Costs, Latency, Session Guard, Intents/Trades
+- **Equity Curve**: กราฟ Equity Curve ด้วย `lightweight-charts` พร้อม High/Low และ Max DD
+- **MT5 Live Account Monitor (Read-Only)**: Balance, Equity, Floating PnL, Margin, Snapshots, `Sync Now`, `Auto-Sync ON/OFF`, Virtual SL
+- **Shadow Open Positions & Recent Closed Trades**: แสดงเวลาถือไม้ (Hold time), MFE/MAE, Exit Reason, Latency
+- **Backtest vs Live Shadow Parity**: เทียบผล Backtest กับ Shadow จริง
+- **Signal Intelligence & Granular Ranking**: จัดอันดับ Tier S/A/B/C/D, Tick OFI/Vel, Meta-Exec `READY (S)`, `Recompute Score`
+- **Fresh Round / All-Time & Reset Round**: ใช้ `<dialog>` ยืนยันก่อนเริ่มรอบใหม่ โดยไม่ลบประวัติในฐานข้อมูล
 
+## การใช้งาน
+
+### Production Build (เสิร์ฟผ่านพอร์ต `8787`)
 ```powershell
-cd O:\fusion_dashboard\shadow_ui
+cd E:\Projects\fusion_dashboard\shadow_ui
 npm install
+npm run build
+```
+เมื่อ build เสร็จแล้ว ไฟล์ใน `dist/` จะถูกเสิร์ฟโดยตรงจาก `shadow_trade.cli dashboard` ที่ `http://127.0.0.1:8787/`
+
+### Development Mode (พอร์ต `8790` proxy ไป `8787`)
+```powershell
 npm run dev
 ```
-
-เปิด `http://127.0.0.1:8790/` โดยให้แดชบอร์ดเดิมที่พอร์ต `8787` ทำงานอยู่ Vite proxy ส่งเฉพาะคำขอ `/api` ไปยังแดชบอร์ดเดิม และส่ง `/binance-api` ไปยัง Binance public market data API. กราฟ realtime ต่อ WebSocket ไป Binance Spot จากเบราว์เซอร์โดยตรง ไม่มี API key และไม่มีฟังก์ชันส่งคำสั่งซื้อขาย
-
-ถ้า Binance ถูกจำกัดจากเครือข่าย กราฟจะแสดงสถานะการเชื่อมต่อและลองต่อ WebSocket ใหม่อัตโนมัติ ส่วนข้อมูล MT5 ยังทำงานแยกกันได้
-
-## สถานะการย้ายฟีเจอร์
-
-ย้ายมาแล้วในรอบนี้
-
-- Health, Collector status, Bot status และ Live MT5 account
-- Leaderboard, Shadow positions, Equity curve และ Closed trades
-- กราฟ Binance ผ่าน WebSocket และกราฟ MT5 จาก live tick file
-- Fresh Round / All Time, ค้นหา และเลือกกลยุทธ์
-
-ยังรอการย้ายในรอบถัดไป
-
-- Reset Round, Sync Now และ Auto-Sync
-- Ranking recompute และ Parity analysis
-- คำสั่งที่เปลี่ยนสถานะหรือเรียก action ผ่าน API เดิม
+เปิด `http://127.0.0.1:8790/` โดยต้องมีเซิร์ฟเวอร์พอร์ต `8787` ทำงานอยู่
